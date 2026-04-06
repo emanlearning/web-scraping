@@ -8,9 +8,17 @@ HEADERS = {
 
 def scrape(url):
     """scrape the data from url"""
-    responce = requests.get(url, headers=HEADERS)
-    source = responce.text
+    response = requests.get(url, headers=HEADERS)
+    source = response.text
     return source
 
+def extract(source):
+    """extract data from source"""
+    extractor = selectorlib.Extractor.from_yaml_file("extract.yaml")
+    value = extractor.extract(source)["tours"]
+    return value
+
 if __name__ == "__main__":
-    print(scrape(URL))
+    scraped = scrape(URL)
+    extracted = extract(scraped)
+    print(extracted)
