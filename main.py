@@ -1,5 +1,7 @@
 import requests
 import selectorlib
+import smtplib, ssl
+import os
 
 URL = "https://programmer100.pythonanywhere.com/tours/"
 HEADERS = {
@@ -18,7 +20,19 @@ def extract(source):
     value = extractor.extract(source)["tours"]
     return value
 
-def send_email():
+def send_email(message):
+    host = "smtp.gmail.com"
+    port = 465
+
+    SENDER = "g.eeman3742@gmail.com"
+    PASSWORD = "cfre qehs yclj jrtq"
+    RECEIVER = "g.eeman3742@gmail.com"
+
+    content = ssl.create_default_context()
+    with smtplib.SMTP_SSL(host, port, context=content) as server:
+        server.login(SENDER, PASSWORD)
+        server.sendmail(SENDER, RECEIVER, message)
+
     print("Email was sent!")
 
 def store(extracted):
@@ -37,4 +51,4 @@ if __name__ == "__main__":
     if extracted != "No upcoming tours":
         if extracted not in content:
             store(extracted)
-            send_email()
+            send_email("Hey - New event was found!")
